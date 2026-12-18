@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OrganizadorAutoCraft — Organização Automática Inteligente</title>
+  <meta name="description" content="Organizador automático de arquivos para Downloads e Desktop com regras configuráveis, leitura de PDF, IA opcional e Desfazer em 1 clique." />
+  <meta property="og:title" content="OrganizadorAutoCraft" />
+  <meta property="og:description" content="Organize Downloads e Desktop automaticamente com segurança e histórico com Desfazer." />
+  <meta property="og:image" content="/assets/og-image.png" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <link rel="icon" type="image/svg+xml" href="/assets/icon.svg" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <img src="/assets/icon.svg" alt="OrganizadorAutoCraft" class="brand-logo" />
+        <div>
+          <h1>OrganizadorAutoCraft</h1>
+          <p class="subtitle">Monitoramento automático com histórico e Desfazer em 1 clique</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <span id="watcherBadge" class="badge badge-idle">Verificando...</span>
+        <button id="btnDryRunScan" class="btn btn-secondary" title="Simular organização sem mover arquivos">Simular Agora</button>
+        <button id="btnScanNow" class="btn btn-primary" title="Organizar arquivos soltos agora">Organizar Agora</button>
+      </div>
+    </header>
+
+    <section class="stats-grid">
+      <div class="stat-card">
+        <span class="stat-label">Movidos</span>
+        <strong id="statMoved" class="stat-value">0</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Simulações</span>
+        <strong id="statDryRun" class="stat-value">0</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Desfeitos</span>
+        <strong id="statUndone" class="stat-value">0</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Pastas Ativas</span>
+        <strong id="statFolders" class="stat-value">0</strong>
+      </div>
+    </section>
+
+    <nav class="tabs">
+      <button class="tab active" data-tab="history">Histórico &amp; Desfazer</button>
+      <button class="tab" data-tab="rules">Regras de Classificação</button>
+      <button class="tab" data-tab="settings">Pastas &amp; IA</button>
+    </nav>
+
+    <main>
+      <section id="tab-history" class="tab-panel active">
+        <div class="panel-header">
+          <h2>Histórico de Movimentações</h2>
+          <button id="btnRefreshHistory" class="btn btn-ghost">Atualizar</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Arquivo</th>
+                <th>Categoria</th>
+                <th>Motivo</th>
+                <th>Método</th>
+                <th>Status</th>
+                <th>Ação</th>
+              </tr>
+            </thead>
+            <tbody id="historyBody">
+              <tr><td colspan="6" class="empty">Nenhuma movimentação registrada ainda.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="tab-rules" class="tab-panel">
+        <div class="panel-header">
+          <h2>Regras Configuráveis</h2>
+          <button id="btnAddRule" class="btn btn-secondary">+ Nova Regra</button>
+        </div>
+        <div id="rulesList" class="rules-list"></div>
+        <div class="panel-footer">
+          <button id="btnSaveRules" class="btn btn-primary">Salvar Regras</button>
+        </div>
+      </section>
+
+      <section id="tab-settings" class="tab-panel">
+        <div class="panel-header">
+          <h2>Pastas Monitoradas &amp; Configurações</h2>
+        </div>
+        <form id="settingsForm" class="settings-form">
+          <label class="field">
+            <span>Pastas monitoradas (uma por linha)</span>
+            <textarea id="cfgFolders" rows="3" placeholder="C:\Users\...\Downloads"></textarea>
+          </label>
+
+          <div class="toggles">
+            <label class="toggle">
+              <input type="checkbox" id="cfgAutoWatch" />
+              <span>Monitorar em tempo real (Watcher automático)</span>
+            </label>
+            <label class="toggle">
+              <input type="checkbox" id="cfgDryRun" />
+              <span>Modo Simulação (Dry-Run — apenas registra sem mover)</span>
+            </label>
+            <label class="toggle">
+              <input type="checkbox" id="cfgAiEnabled" />
+              <span>Usar Gemini IA quando as regras locais forem genéricas</span>
+            </label>
+          </div>
+
+          <div class="grid-2">
+            <label class="field">
+              <span>Modelo Gemini</span>
+              <input type="text" id="cfgGeminiModel" value="gemini-2.5-flash" />
+            </label>
+            <label class="field">
+              <span>Gemini API Key (opcional, ou use env GEMINI_API_KEY)</span>
+              <input type="password" id="cfgGeminiKey" placeholder="Deixe em branco para manter ou usar env" />
+            </label>
+          </div>
+
+          <div class="panel-footer">
+            <button type="submit" class="btn btn-primary">Salvar Configurações</button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <div id="toast" class="toast hidden"></div>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

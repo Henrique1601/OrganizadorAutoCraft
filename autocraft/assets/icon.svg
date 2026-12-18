@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <rect width="128" height="128" rx="28" fill="#0F172A"/>
+  <rect x="6" y="6" width="116" height="116" rx="22" stroke="#1E293B" stroke-width="2"/>
+  <!-- Pasta base -->
+  <path d="M24 42C24 36.477 28.477 32 34 32H52L60 41H94C99.523 41 104 45.477 104 51V88C104 93.523 99.523 98 94 98H34C28.477 98 24 93.523 24 88V42Z" fill="#1E293B" stroke="#38BDF8" stroke-width="3"/>
+  <!-- Camadas de organização -->
+  <rect x="36" y="54" width="38" height="7" rx="3.5" fill="#10B981"/>
+  <rect x="36" y="67" width="28" height="7" rx="3.5" fill="#38BDF8"/>
+  <rect x="36" y="80" width="20" height="7" rx="3.5" fill="#F59E0B"/>
+  <!-- Centelha AutoCraft -->
+  <path d="M88 53L91.5 61.5L100 65L91.5 68.5L88 77L84.5 68.5L76 65L84.5 61.5L88 53Z" fill="#F59E0B"/>
+</svg>

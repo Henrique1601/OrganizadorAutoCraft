@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import sys
 import webbrowser
 from pathlib import Path
 from typing import Callable
@@ -14,7 +15,8 @@ from autocraft.db import HistoryStore
 from autocraft.organizer import scan_folder
 from autocraft.watcher import FolderWatcherManager
 
-ICON_PATH = Path(__file__).resolve().parent / "assets" / "icon.png"
+_ROOT = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent.parent))
+ICON_PATH = _ROOT / "autocraft" / "assets" / "icon.png"
 
 
 def run_tray(

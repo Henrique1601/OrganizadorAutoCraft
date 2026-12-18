@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import sys
 from pathlib import Path
 from typing import Callable
 
@@ -15,9 +16,9 @@ from autocraft.db import HistoryStore
 from autocraft.organizer import scan_folder, undo_move
 from autocraft.watcher import FolderWatcherManager
 
-BASE_DIR = Path(__file__).resolve().parent.parent
+BASE_DIR = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent.parent))
 STATIC_DIR = BASE_DIR / "static"
-ASSETS_DIR = Path(__file__).resolve().parent / "assets"
+ASSETS_DIR = BASE_DIR / "autocraft" / "assets"
 
 
 class ScanRequest(BaseModel):

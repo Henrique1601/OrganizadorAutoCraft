@@ -8,6 +8,9 @@ dist/
 build/
 *.egg-info/
 .env
+.env.*
 *.db
 *.sqlite3
+*.exe
+*.spec
 config.local.json
